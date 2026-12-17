@@ -70,7 +70,7 @@ pip install -r requirements-dev.txt
 Try the tools in the browser-based Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector python mpcserver.py
+npx @modelcontextprotocol/inspector python mcpserver.py
 ```
 
 Click **Connect**, open the **Tools** tab, and run a tool.
@@ -85,7 +85,7 @@ absolute paths, then fully quit and reopen Claude Desktop:
   "mcpServers": {
     "northwind": {
       "command": "C:\\path\\to\\project\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\path\\to\\project\\mpcserver.py"]
+      "args": ["C:\\path\\to\\project\\mcpserver.py"]
     }
   }
 }
@@ -177,7 +177,7 @@ The workflow in `.github/workflows/ci.yml` runs on every push to `main` and on p
 
 ```
 .
-├── mpcserver.py            # MCP server: helpers + tool definitions
+├── mcpserver.py            # MCP server: helpers + tool definitions
 ├── tests/
 │   └── test_server.py      # unit tests with a mocked HTTP layer
 ├── requirements.txt        # runtime dependencies

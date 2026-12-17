@@ -8,8 +8,8 @@ import asyncio
 
 import pytest
 
-import mpcserver
-from mpcserver import (
+import mcpserver
+from mcpserver import (
     MAX_TOP,
     build_customer_filter,
     clamp_top,
@@ -49,7 +49,7 @@ def fake_get(monkeypatch):
             return FakeResponse(self.rows)
 
     recorder = Recorder()
-    monkeypatch.setattr(mpcserver.httpx, "get", recorder)
+    monkeypatch.setattr(mcpserver.httpx, "get", recorder)
     return recorder
 
 
@@ -217,7 +217,7 @@ def test_orders_by_name_resolves_id_then_fetches_orders(fake_get, monkeypatch):
         fake_get.calls.append({"url": url, "params": params, "timeout": timeout})
         return FakeResponse(next(responses))
 
-    monkeypatch.setattr(mpcserver.httpx, "get", sequenced)
+    monkeypatch.setattr(mcpserver.httpx, "get", sequenced)
     result = fetch_orders(customer_name="futter")
 
     assert [c["url"].rsplit("/", 1)[-1] for c in fake_get.calls] == ["Customers", "Orders"]
@@ -267,7 +267,7 @@ def test_empty_result_is_an_empty_list_not_an_error(fake_get):
 
 
 def test_server_exposes_expected_tools_with_descriptions():
-    tools = asyncio.run(mpcserver.mcp.list_tools())
+    tools = asyncio.run(mcpserver.mcp.list_tools())
     by_name = {tool.name: tool for tool in tools}
 
     assert set(by_name) == {
@@ -281,6 +281,6 @@ def test_server_exposes_expected_tools_with_descriptions():
 
 
 def test_list_customers_description_mentions_name_search():
-    tools = asyncio.run(mpcserver.mcp.list_tools())
+    tools = asyncio.run(mcpserver.mcp.list_tools())
     description = next(t for t in tools if t.name == "list_customers").description
     assert "case-insensitive" in description

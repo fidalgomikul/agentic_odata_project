@@ -13,11 +13,11 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Application code
-COPY mpcserver.py .
+COPY mcpserver.py .
 
 # Run as an unprivileged user instead of root
 RUN useradd --create-home appuser
 USER appuser
 
 # The server speaks MCP over stdin/stdout, so run the container with `docker run -i`
-CMD ["python", "mpcserver.py"]
+CMD ["python", "mcpserver.py"]
