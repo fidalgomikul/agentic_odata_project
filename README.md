@@ -1,5 +1,6 @@
 # Northwind OData MCP Server
 
+![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow)
 ![CI](https://github.com/fidalgomikul/agentic_odata_project//actions/workflows/ci.yml/badge.svg)
 
 An [MCP](https://modelcontextprotocol.io) server that lets an AI agent query the public
